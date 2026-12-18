@@ -1,0 +1,21 @@
+# BSTNNX 8.3.1 compile config for model/a1000/zh_CN-huayan-medium-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/zh_CN-huayan-medium-a1000/tts.yaml
+# zh_CN-huayan-medium (flow+dec vocoder, L=4) for A1000B0 (BSTNNX 8.3.1)
+model_path: ./assets/zh_CN-huayan-medium/huayan_flow_dec_4d_nodil.onnx
+model_name: huayan_flow_dec_4d_nodil
+result_dir: ./output/zh_CN-huayan-medium
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: z_p
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calib/z_p_192
+  size_limit: 10
+  accuracy_level: 1
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

@@ -1,0 +1,21 @@
+# BSTNNX 8.3.1 compile config for model/c1200/zh_CN-huayan-x_low-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/zh_CN-huayan-x_low-c1200/tts.yaml
+# zh_CN-huayan-x_low (flow+dec vocoder, C=96, L=4) for C1200 (BSTNNX 8.3.1)
+model_path: ./assets/zh_CN-huayan-x_low/zh_CN-huayan-x_low_flow_dec_4d.onnx
+model_name: zh_CN-huayan-x_low_flow_dec_4d
+result_dir: ./output/zh_CN-huayan-x_low
+device_engine: C1200
+logging_level: INFO
+Quant:
+  inputs:
+  - name: z_p
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calib/z_p_96
+  size_limit: 10
+  accuracy_level: 1
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

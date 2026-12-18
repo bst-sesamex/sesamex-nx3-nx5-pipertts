@@ -1,0 +1,404 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-pipertts
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code
+    source: rhasspy/piper
+    url: https://github.com/rhasspy/piper
+    license: MIT
+  - component: Voice en_US-lessac-medium
+    source: Blizzard 2013 Lessac dataset
+    url: https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/
+    license: See dataset license
+  - component: Voice zh_CN-chaowen-medium
+    source: OHF-Voice/voice-datasets
+    url: https://github.com/OHF-Voice/voice-datasets
+    license: CC0
+  - component: Voices zh_CN-huayan-*
+    source: PlayVoice/HuaYan_TTS
+    url: https://github.com/PlayVoice/HuaYan_TTS
+    license: Not stated in the model card
+  - component: Voice zh_CN-xiao_ya-medium
+    source: BZNSYP (DataBaker)
+    url: null
+    license: Non-commercial
+conversion_inputs:
+  included:
+  - path: conversion/assets/en_US-lessac-medium/en_US-lessac-medium_flow_dec_4d.onnx
+    size: 41564881
+    sha256: 3ac5caa8eb38a9389ba65400b19a4aa4a5eb02573532840fa9f5903ce2272f5c
+  - path: conversion/assets/zh_CN-chaowen-medium/zh_CN-chaowen-medium_flow_dec_4d_noax0.onnx
+    size: 41565216
+    sha256: 1c1dcff077b6ad83dcdb6558a3e2dd7abf4898a23995e907293282eb635d4fa2
+  - path: conversion/assets/zh_CN-huayan-medium/huayan_flow_dec_4d_nodil.onnx
+    size: 41568583
+    sha256: 9fa3d303f92858fc33592bf51ce7159a0628632d58aabce0054ca0b078fcf4fb
+  - path: conversion/assets/zh_CN-huayan-x_low/zh_CN-huayan-x_low_flow_dec_4d.onnx
+    size: 19612145
+    sha256: 03bc49299e90e01d702e33f7175d535b06fd8560fc03ab2f52906d9ba9bf1238
+  - path: conversion/assets/zh_CN-xiao_ya-medium/zh_CN-xiao_ya-medium_flow_dec_4d_noax0.onnx
+    size: 41565216
+    sha256: 8e39899a3229f278e30f196dd7221941b440e73139d08e2799ca30cdcb41d2d0
+  not_included: []
+tasks:
+  tts:
+  - en_US-lessac-medium
+  - zh_CN-chaowen-medium
+  - zh_CN-huayan-medium
+  - zh_CN-huayan-x_low
+  - zh_CN-xiao_ya-medium
+models:
+  en_US-lessac-medium:
+    task: tts
+    chips:
+      a1000:
+        parts:
+        - package: en_US-lessac-medium-a1000
+          stage: null
+          path: model/a1000/en_US-lessac-medium-a1000
+          config: conversion/configs/a1000/en_US-lessac-medium-a1000/tts.yaml
+          benchmark: benchmarks/a1000/en_US-lessac-medium-a1000/tts.md
+          model_uid: 4212016353
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9877910
+          files:
+            en_US-lessac-medium_flow_dec_4d.ModelGraph.bin: ec0e3de0f2ddd9468f25f5572404e89e280622aa14b63dfac64e0ce0164f75c1
+            en_US-lessac-medium_flow_dec_4d.ModelGraph.bin.txt: ae148e522cbcbf20027f37272b939d20f350f61431c3243ac56901582158494f
+            en_US-lessac-medium_flow_dec_4d.meta: b0e7bd9fccbc09f88f09f36460e784158cb42d2e9206c94f5a1b4b4819e03ccc
+            en_US-lessac-medium_flow_dec_4d.sdag.bin: 16f81e2204876241ac23c48b4afa47e14a616e8a416eb9f90e45327fe511095a
+            weights.bin: 90187798a73afe9417b7631ef123bb89ed8365e12a0fd07e38d8b943d7c3b20f
+          board_status: supported
+      c1200:
+        parts:
+        - package: en_US-lessac-medium-c1200
+          stage: null
+          path: model/c1200/en_US-lessac-medium-c1200
+          config: conversion/configs/c1200/en_US-lessac-medium-c1200/tts.yaml
+          benchmark: benchmarks/c1200/en_US-lessac-medium-c1200/tts.md
+          model_uid: 963895371
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9934339
+          files:
+            en_US-lessac-medium.ModelGraph.bin: 410ee4b216282d476227b8e21471efcedf5b04738bd43e573647bc266de8472c
+            en_US-lessac-medium.ModelGraph.bin.txt: 7e3ee3d7d0ed2fa45ef7fdfa16b565ab87e34da2ca39f9457f16839ac65d5396
+            en_US-lessac-medium.meta: 35481d0532e1ae87f5fccdcafb4dde2eeee5e7a2baa294261e968eb43d271cf9
+            en_US-lessac-medium.sdag.bin: 97a2f6d7fa796b1e8f2cc505d3f0093cd84b375300fde3087f708573daef54e7
+            weights.bin: 27855f190824c759e51c06ccabb08e6d45c52d5c84ca846b2beeb03820738d85
+          board_status: supported
+  zh_CN-chaowen-medium:
+    task: tts
+    chips:
+      a1000:
+        parts:
+        - package: zh_CN-chaowen-medium-a1000
+          stage: null
+          path: model/a1000/zh_CN-chaowen-medium-a1000
+          config: conversion/configs/a1000/zh_CN-chaowen-medium-a1000/tts.yaml
+          benchmark: benchmarks/a1000/zh_CN-chaowen-medium-a1000/tts.md
+          model_uid: 1590918410
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9877898
+          files:
+            weights.bin: 5ee695aa93e0ad3b5f03ef59c95e2f3577959fa8da22961b6326b5f4c22b12c4
+            zh_CN-chaowen-medium.ModelGraph.bin: ec0e3de0f2ddd9468f25f5572404e89e280622aa14b63dfac64e0ce0164f75c1
+            zh_CN-chaowen-medium.ModelGraph.bin.txt: ae148e522cbcbf20027f37272b939d20f350f61431c3243ac56901582158494f
+            zh_CN-chaowen-medium.meta: 787adf4ea189cb1427747572992efd18ec6c70546e851189e7f1022fed44eb9e
+            zh_CN-chaowen-medium.sdag.bin: 217bc7f78ba3065f038c298a2e94e16055dff35e7e692136844c357170a1c0a6
+          board_status: supported
+      c1200:
+        parts:
+        - package: zh_CN-chaowen-medium-c1200
+          stage: null
+          path: model/c1200/zh_CN-chaowen-medium-c1200
+          config: conversion/configs/c1200/zh_CN-chaowen-medium-c1200/tts.yaml
+          benchmark: benchmarks/c1200/zh_CN-chaowen-medium-c1200/tts.md
+          model_uid: 2108810967
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9934340
+          files:
+            weights.bin: b43c4367417a427026446983dc2ce13ac7b37d9f1d4fbb5fab429841fec4fc38
+            zh_CN-chaowen-medium.ModelGraph.bin: 410ee4b216282d476227b8e21471efcedf5b04738bd43e573647bc266de8472c
+            zh_CN-chaowen-medium.ModelGraph.bin.txt: 7e3ee3d7d0ed2fa45ef7fdfa16b565ab87e34da2ca39f9457f16839ac65d5396
+            zh_CN-chaowen-medium.meta: 0d5b90a923adeb935ba3b8f4fe273e2d4c37848b1f55ea77f10e87ae7754fda3
+            zh_CN-chaowen-medium.sdag.bin: 24a1e71ec555a3eef89a047449cec3628945a659aa80988e0e704609a3b18038
+          board_status: supported
+  zh_CN-huayan-medium:
+    task: tts
+    chips:
+      a1000:
+        parts:
+        - package: zh_CN-huayan-medium-a1000
+          stage: null
+          path: model/a1000/zh_CN-huayan-medium-a1000
+          config: conversion/configs/a1000/zh_CN-huayan-medium-a1000/tts.yaml
+          benchmark: benchmarks/a1000/zh_CN-huayan-medium-a1000/tts.md
+          model_uid: 495574100
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9877900
+          files:
+            huayan_flow_dec_4d_nodil.ModelGraph.bin: ec0e3de0f2ddd9468f25f5572404e89e280622aa14b63dfac64e0ce0164f75c1
+            huayan_flow_dec_4d_nodil.ModelGraph.bin.txt: ae148e522cbcbf20027f37272b939d20f350f61431c3243ac56901582158494f
+            huayan_flow_dec_4d_nodil.meta: d31c62ba98c2dfd8af0e57513a107e3bb06bf275a637d769bea9ca266a524f00
+            huayan_flow_dec_4d_nodil.sdag.bin: afc9b7524d255391f30fff54b7b2314a96c8098316901f26b6eb13fed3155bfd
+            weights.bin: 24ae51052b7f3f83a305f0885284eec150e5ff803beb3dc262fef1be2ef9bd95
+          board_status: supported
+      c1200:
+        parts:
+        - package: zh_CN-huayan-medium-c1200
+          stage: null
+          path: model/c1200/zh_CN-huayan-medium-c1200
+          config: conversion/configs/c1200/zh_CN-huayan-medium-c1200/tts.yaml
+          benchmark: benchmarks/c1200/zh_CN-huayan-medium-c1200/tts.md
+          model_uid: 2391621879
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9934338
+          files:
+            weights.bin: a89e7a7eebe9c4504a4ad70c466d8e9a419a6e76bf46c880b54f477fd51d9dc3
+            zh_CN-huayan-medium.ModelGraph.bin: 410ee4b216282d476227b8e21471efcedf5b04738bd43e573647bc266de8472c
+            zh_CN-huayan-medium.ModelGraph.bin.txt: 7e3ee3d7d0ed2fa45ef7fdfa16b565ab87e34da2ca39f9457f16839ac65d5396
+            zh_CN-huayan-medium.meta: 6461c1c7c5c84cb089db72b2c74809a76210cb80ac3aa3dcaeaa790028c7d4e1
+            zh_CN-huayan-medium.sdag.bin: 246c4bb2a4e3abbb5507670d4815d0bed57bdcd28c57fbba44d7e79c54924d75
+          board_status: supported
+  zh_CN-huayan-x_low:
+    task: tts
+    chips:
+      a1000:
+        parts:
+        - package: zh_CN-huayan-x_low-a1000
+          stage: null
+          path: model/a1000/zh_CN-huayan-x_low-a1000
+          config: conversion/configs/a1000/zh_CN-huayan-x_low-a1000/tts.yaml
+          benchmark: benchmarks/a1000/zh_CN-huayan-x_low-a1000/tts.md
+          model_uid: 465174648
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 96
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 96
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 4179601
+          files:
+            weights.bin: b3c3f48eefe18f04d32abb3b5a3a00dc70e2135bbeb27249fc1e7156510d7d8a
+            zh_CN-huayan-x_low_flow_dec_4d.ModelGraph.bin: ec0e3de0f2ddd9468f25f5572404e89e280622aa14b63dfac64e0ce0164f75c1
+            zh_CN-huayan-x_low_flow_dec_4d.ModelGraph.bin.txt: ae148e522cbcbf20027f37272b939d20f350f61431c3243ac56901582158494f
+            zh_CN-huayan-x_low_flow_dec_4d.meta: 568b039d66afa681fc7726025e2b6e083750d4fd3e59bb649d95c8670407f5b3
+            zh_CN-huayan-x_low_flow_dec_4d.sdag.bin: b67a5fcdd7f5faf7a3c790dd404f2bd4711192f221dfe746be6f9fd031bf6a63
+          board_status: supported
+      c1200:
+        parts:
+        - package: zh_CN-huayan-x_low-c1200
+          stage: null
+          path: model/c1200/zh_CN-huayan-x_low-c1200
+          config: conversion/configs/c1200/zh_CN-huayan-x_low-c1200/tts.yaml
+          benchmark: benchmarks/c1200/zh_CN-huayan-x_low-c1200/tts.md
+          model_uid: 1910201456
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 96
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 96
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 4241408
+          files:
+            weights.bin: a901fdf4b47f66071f22758834abbb9c593b19dc777f91b32472c635f4fd7123
+            zh_CN-huayan-x_low.ModelGraph.bin: 410ee4b216282d476227b8e21471efcedf5b04738bd43e573647bc266de8472c
+            zh_CN-huayan-x_low.ModelGraph.bin.txt: 7e3ee3d7d0ed2fa45ef7fdfa16b565ab87e34da2ca39f9457f16839ac65d5396
+            zh_CN-huayan-x_low.meta: 40a3acbaf6115a5f090b6bbf87a5737ad91ecee3e8c0b6ed86ecd584467e80ea
+            zh_CN-huayan-x_low.sdag.bin: 07d494ce72cf6ecb99d99c6f7d73997eb52ee703844fa3d2186268d0cb5e5e32
+          board_status: supported
+  zh_CN-xiao_ya-medium:
+    task: tts
+    chips:
+      a1000:
+        parts:
+        - package: zh_CN-xiao_ya-medium-a1000
+          stage: null
+          path: model/a1000/zh_CN-xiao_ya-medium-a1000
+          config: conversion/configs/a1000/zh_CN-xiao_ya-medium-a1000/tts.yaml
+          benchmark: benchmarks/a1000/zh_CN-xiao_ya-medium-a1000/tts.md
+          model_uid: 1669952036
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9877898
+          files:
+            weights.bin: 442dc62b30fdbcb4ca40988ad08109f2f25caae547dbfc415dffda511ae96cd2
+            zh_CN-xiao_ya-medium.ModelGraph.bin: ec0e3de0f2ddd9468f25f5572404e89e280622aa14b63dfac64e0ce0164f75c1
+            zh_CN-xiao_ya-medium.ModelGraph.bin.txt: ae148e522cbcbf20027f37272b939d20f350f61431c3243ac56901582158494f
+            zh_CN-xiao_ya-medium.meta: 6f889dad3459d9059211b474aa9921e87166749b02ba94940abb748df2cfc1f1
+            zh_CN-xiao_ya-medium.sdag.bin: 645df4c61fc8c66aea5b50b2dafdd5ba787e98126596d975b01260596b5cc5df
+          board_status: supported
+      c1200:
+        parts:
+        - package: zh_CN-xiao_ya-medium-c1200
+          stage: null
+          path: model/c1200/zh_CN-xiao_ya-medium-c1200
+          config: conversion/configs/c1200/zh_CN-xiao_ya-medium-c1200/tts.yaml
+          benchmark: benchmarks/c1200/zh_CN-xiao_ya-medium-c1200/tts.md
+          model_uid: 2213620986
+          inputs:
+          - name: z_p
+            shape:
+            - 1
+            - 192
+            - 1
+            - 4
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 192
+            - 4
+            - 1
+            - 1
+          n_outputs: 1
+          size: 9934340
+          files:
+            weights.bin: b6e5005f22e784524d25a3d2d6b34fec80ff2c7e429b894369ba62fbe52331db
+            zh_CN-xiao_ya-medium.ModelGraph.bin: 410ee4b216282d476227b8e21471efcedf5b04738bd43e573647bc266de8472c
+            zh_CN-xiao_ya-medium.ModelGraph.bin.txt: 7e3ee3d7d0ed2fa45ef7fdfa16b565ab87e34da2ca39f9457f16839ac65d5396
+            zh_CN-xiao_ya-medium.meta: 4e267ad9cbbab117944dd8d172be7831aa6c80940c4c1ac6970920596558f714
+            zh_CN-xiao_ya-medium.sdag.bin: deaf715bc2d6770e46658ca85f537d44dfdf3859e1b5e5d1aa6d08d73915d892
+          board_status: supported

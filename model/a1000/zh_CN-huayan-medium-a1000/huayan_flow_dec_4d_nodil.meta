@@ -1,0 +1,85 @@
+{
+  "name": "huayan_flow_dec_4d_nodil",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "A1000B0",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 495574100,
+  "has_edp_gemm": "Y",
+  "dsp_op": "N",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "ddr_rf_z_p_ts",
+      "tensor_name": "z_p",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.25
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          192,
+          4,
+          1,
+          1
+        ],
+        "pitch": [
+          192,
+          4,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_266_TANH_002_ts",
+      "tensor_name": "output",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        7.62939453125e-06
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          1,
+          1024,
+          1,
+          1
+        ],
+        "pitch": [
+          16,
+          1024,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 3239936
+  },
+  "weight": {
+    "size": 9660224
+  },
+  "task_num": 160,
+  "dag": {
+    "size": 20992
+  }
+}

@@ -1,0 +1,21 @@
+# BSTNNX 8.3.1 compile config for model/a1000/en_US-lessac-medium-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/en_US-lessac-medium-a1000/tts.yaml
+# en_US-lessac-medium (flow+dec vocoder, L=4) for A1000B0 (BSTNNX 8.3.1)
+model_path: ./assets/en_US-lessac-medium/en_US-lessac-medium_flow_dec_4d.onnx
+model_name: en_US-lessac-medium_flow_dec_4d
+result_dir: ./output/en_US-lessac-medium
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: z_p
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calib/z_p_192
+  size_limit: 10
+  accuracy_level: 1
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2
